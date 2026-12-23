@@ -1,0 +1,25 @@
+name: TudyRTP
+version: '${version}'
+main: com.tudysmp.tudyrtp.TudyRTPPlugin
+api-version: '26.4.1'
+description: Overworld, Nether ve End destekli asenkron rastgele ışınlanma (/rtp) eklentisi.
+authors:
+  - TudySMP
+commands:
+  rtp:
+    description: Bulunduğun dünyada rastgele güvenli bir konuma ışınlar.
+    aliases: [wild, rastgele]
+    usage: /rtp
+  tudyrtp:
+    description: TudyRTP yönetim komutu.
+    usage: /tudyrtp reload
+permissions:
+  tudyrtp.admin:
+    description: TudyRTP reload yetkisi.
+    default: op
+  tudyrtp.bypass.cooldown:
+    description: RTP bekleme süresini atlar.
+    default: op
+  tudyrtp.bypass.warmup:
+    description: RTP ışınlanma geri sayımını atlar.
+    default: op

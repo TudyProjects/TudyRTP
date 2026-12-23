@@ -1,0 +1,33 @@
+# TudyRTP Yapılandırması
+
+teleport:
+  warmup-seconds: 3
+  cooldown-seconds: 60
+  cancel-on-move: true
+  max-attempts: 15
+
+worlds:
+  normal:
+    enabled: true
+    min-radius: 250
+    max-radius: 5000
+  nether:
+    enabled: true
+    min-radius: 150
+    max-radius: 2500
+  the_end:
+    enabled: true
+    min-radius: 200
+    max-radius: 3000
+
+sounds:
+  enabled: true
+  tick: "BLOCK_NOTE_BLOCK_HAT"
+  success: "ENTITY_ENDERMAN_TELEPORT"
+  cancel: "ENTITY_VILLAGER_NO"
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudyRTP"

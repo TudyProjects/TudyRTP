@@ -1,0 +1,44 @@
+# TudyRTP Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  world-disabled:
+    type: ACTIONBAR
+    text: "<gray>Bu dünyada rastgele ışınlanma kapalı.</gray>"
+
+  on-cooldown:
+    type: ACTIONBAR
+    text: "<gray>Tekrar ışınlanmak için <aqua><seconds> sn</aqua> beklemelisin.</gray>"
+
+  searching:
+    type: ACTIONBAR
+    text: "<gray>Işınlanma başlıyor, kıpırdama...</gray>"
+
+  no-safe-location:
+    type: ACTIONBAR
+    text: "<gray>Güvenli bir konum bulunamadı, tekrar dene.</gray>"
+
+  warmup:
+    type: ACTIONBAR
+    text: "<gray>Rastgele ışınlanılıyor... <aqua><seconds> sn</aqua> (Hareket etme)</gray>"
+
+  cancelled:
+    type: TITLE
+    text: "<white>Işınlanma iptal edildi</white>"
+    subtitle: "<gray>Hareket ettiğin için işlem iptal oldu.</gray>"
+
+  success:
+    type: ACTIONBAR
+    text: "<gray>Rastgele bir konuma ışınlandın.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyRTP yapılandırması ve mesajları yenilendi.</gray>"
