@@ -4,7 +4,7 @@ main: com.tudysmp.tudyrtp.TudyRTPPlugin
 api-version: '26.4.1'
 description: Overworld, Nether ve End destekli asenkron rastgele ışınlanma (/rtp) eklentisi.
 authors:
-  - TudySMP
+  - tudy314
 commands:
   rtp:
     description: Bulunduğun dünyada rastgele güvenli bir konuma ışınlar.
