@@ -1,4 +1,6 @@
 # TudyRTP Yapılandırması
+# Language: en (English) | tr (Türkçe)
+locale: en
 
 teleport:
   warmup-seconds: 3

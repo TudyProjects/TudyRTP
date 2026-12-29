@@ -1,0 +1,44 @@
+# TudyRTP Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  world-disabled:
+    type: ACTIONBAR
+    text: "<gray>Random teleport is disabled in this world.</gray>"
+
+  on-cooldown:
+    type: ACTIONBAR
+    text: "<gray>Wait <aqua><seconds>s</aqua> before using RTP again.</gray>"
+
+  searching:
+    type: ACTIONBAR
+    text: "<gray>Teleport starting, do not move...</gray>"
+
+  no-safe-location:
+    type: ACTIONBAR
+    text: "<gray>Could not find a safe location, please try again.</gray>"
+
+  warmup:
+    type: ACTIONBAR
+    text: "<gray>Random teleporting in <aqua><seconds>s</aqua> (Do not move)</gray>"
+
+  cancelled:
+    type: TITLE
+    text: "<white>Teleport cancelled</white>"
+    subtitle: "<gray>Cancelled because you moved.</gray>"
+
+  success:
+    type: ACTIONBAR
+    text: "<gray>Teleported to a random location.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyRTP configuration and messages reloaded.</gray>"

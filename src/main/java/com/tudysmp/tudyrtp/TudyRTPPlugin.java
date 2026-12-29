@@ -77,11 +77,27 @@ getComponentLogger().info(Component.text("TudyRTP başarıyla yüklendi!", Named
     }
 
     private void reloadMessages() {
-        Path path = getDataPath().resolve("messages.yml");
+        ensureLocaleFile("en");
+        ensureLocaleFile("tr");
+        String locale = getConfig().getString("locale", "en").trim().toLowerCase(Locale.ROOT);
+        Path path = getDataPath().resolve("locale").resolve("messages_" + locale + ".yml");
         if (!Files.isRegularFile(path)) {
-            saveResource("messages.yml", false);
+            path = getDataPath().resolve("locale").resolve("messages_en.yml");
         }
         this.messagesConfig = YamlConfiguration.loadConfiguration(path.toFile());
+    }
+
+    private void ensureLocaleFile(String code) {
+        String resource = "locale/messages_" + code + ".yml";
+        Path path = getDataPath().resolve("locale").resolve("messages_" + code + ".yml");
+        if (!Files.isRegularFile(path)) {
+            try {
+                if (getResource(resource) != null) {
+                    saveResource(resource, false);
+                }
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -114,7 +130,25 @@ getComponentLogger().info(Component.text("TudyRTP başarıyla yüklendi!", Named
         }
     }
 
+    private long getCombatRemainingSeconds(Player player) {
+        if (player.hasPermission("tudycombatlog.bypass")) return 0L;
+        org.bukkit.plugin.Plugin cl = getServer().getPluginManager().getPlugin("TudyCombatLog");
+        if (cl == null || !cl.isEnabled()) return 0L;
+        try {
+            java.lang.reflect.Method m = cl.getClass().getMethod("getRemainingSeconds", UUID.class);
+            Object res = m.invoke(cl, player.getUniqueId());
+            return res instanceof Number n ? n.longValue() : 0L;
+        } catch (ReflectiveOperationException ignored) {
+            return 0L;
+        }
+    }
+
     private void startRtp(Player player) {
+        long combatSec = getCombatRemainingSeconds(player);
+        if (combatSec > 0L) {
+            player.sendActionBar(MM.deserialize("<gray>Savaştayken RTP kullanamazsın. (<aqua>" + combatSec + " sn</aqua>)</gray>"));
+            return;
+        }
         UUID uuid = player.getUniqueId();
         World world = player.getWorld();
         String envKey = world.getEnvironment().name().toLowerCase(Locale.ROOT);
